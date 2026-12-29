@@ -176,7 +176,17 @@ random trips), the import rules, and the API with the routing call mocked.
 ## Data
 
 - `data/fuel-prices-for-be-assessment.csv` is the supplied file, unmodified.
-- `data/us_places.tsv.gz` is built by `scripts/build_places.py` from the US Census
-  Bureau's 2025 places gazetteer (public domain) and the GeoNames US dump (CC BY 4.0).
+- `data/us_places.tsv.gz` holds the city coordinates. It is built by
+  `scripts/build_places.py` from two public downloads: the US Census Bureau's 2025
+  places gazetteer (public domain) and the GeoNames US dump (CC BY 4.0). Only this
+  trimmed file is in the repo, because the GeoNames dump is 71 MB.
 - Routes come from OSRM and map tiles from OpenStreetMap, both © OpenStreetMap
   contributors.
+
+To rebuild the places file:
+
+```
+curl -O https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2025_Gazetteer/2025_Gaz_place_national.zip
+curl -O https://download.geonames.org/export/dump/US.zip
+python scripts/build_places.py 2025_Gaz_place_national.zip US.zip data/us_places.tsv.gz
+```
